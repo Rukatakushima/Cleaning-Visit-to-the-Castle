@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://30ux0kml22w8"]
+
+[ext_resource type="Texture2D" uid="uid://bndmql7wdlrss" path="res://Scene/water.png" id="1_8qpsn"]
+[ext_resource type="Script" path="res://area_2d.gd" id="1_trmqw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lq81e"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_trmqw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8qpsn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_lq81e")

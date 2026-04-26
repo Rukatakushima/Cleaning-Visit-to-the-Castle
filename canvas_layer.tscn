@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://ct16rj5i18pxt"]
+
+[ext_resource type="Script" path="res://canvas_layer.gd" id="1_gxm1r"]
+[ext_resource type="Texture2D" uid="uid://dfp2w6v7s7077" path="res://Scene/bright side just 3.png" id="2_i5fie"]
+
+[node name="MainMenu" type="CanvasLayer"]
+script = ExtResource("1_gxm1r")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 900.0
+offset_bottom = 870.0
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("2_i5fie")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -50.5
+offset_right = 54.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.72573, 1.72573)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="StartGame" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Начать игру"
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Выход"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
